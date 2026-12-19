@@ -44,6 +44,24 @@
     padding:10px 15px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap;
   }
   .msgbtn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .msgfiles{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .addfile{
+    display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+    border:1px dashed #CFC3A3;background:#fff;color:var(--green);
+    border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:700;
+  }
+  .filelist{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .filechip{
+    display:inline-flex;align-items:center;gap:6px;max-width:100%;
+    background:#F3EEDC;border:1px solid var(--line);border-radius:999px;
+    padding:4px 8px;font-size:11.5px;color:#3d4a3a;
+  }
+  .filechip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+  .filechip button{
+    border:0;background:transparent;color:#8a3b2e;font:inherit;font-size:14px;
+    line-height:1;padding:0 2px;cursor:pointer;
+  }
+  .msghint{margin:8px 0 0;font-size:11.5px;color:#8a6a2e;background:#FBF3DC;border:1px solid #EEDFB6;border-radius:9px;padding:6px 9px}
 
   /* ---------- header ---------- */
   .top{
@@ -212,6 +230,15 @@
       <input id="msg" type="text" autocomplete="off" aria-label="">
       <a class="msgbtn" id="msgSend" aria-disabled="true" target="_blank" rel="noopener"></a>
     </div>
+    <div class="msgfiles">
+      <label class="addfile" id="addFileLabel">
+        <input id="msgFile" type="file" accept="image/*" multiple hidden>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke="#1B5E3F" stroke-width="1.8"/><circle cx="8.6" cy="10" r="1.6" fill="#1B5E3F"/><path d="M4.5 17.2l4.7-4.3 3.4 3.1 3-2.7 4 3.7" stroke="#1B5E3F" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span id="addFileText"></span>
+      </label>
+      <div class="filelist" id="fileList"></div>
+    </div>
+    <p class="msghint" id="msgHint" hidden></p>
   </section>
 
   <div class="lbl"><h2 id="sectionsLabel"></h2><span id="secCount"></span></div>
@@ -287,6 +314,10 @@ window.__boot = function(){
     msg: document.getElementById("msg"),
     msgSend: document.getElementById("msgSend"),
     msgTitle: document.getElementById("msgTitle"),
+    msgFile: document.getElementById("msgFile"),
+    fileList: document.getElementById("fileList"),
+    addFileText: document.getElementById("addFileText"),
+    msgHint: document.getElementById("msgHint"),
     foot: document.getElementById("foot"),
     langs: document.getElementById("langs")
   };
@@ -354,6 +385,7 @@ window.__boot = function(){
     els.msg.placeholder = t("msgPlaceholder");
     els.msg.setAttribute("aria-label", t("msgPlaceholder"));
     els.msgSend.textContent = t("msgSend");
+    els.addFileText.textContent = t("addFile");
     updateMsg();
     els.sectionsLabel.textContent = t("sections");
     els.secCount.textContent = t("sectionsCount").replace("{n}", S.sections.length);
@@ -404,17 +436,68 @@ window.__boot = function(){
     els.empty.classList.toggle("show", terms.length > 0 && total === 0);
   }
 
+  var msgFiles = [];
+
+  function shareFiles(){
+    return msgFiles.length > 0 && navigator.canShare && navigator.canShare({ files: msgFiles });
+  }
+
+  function renderFiles(){
+    els.fileList.innerHTML = msgFiles.map(function(f, i){
+      return '<span class="filechip"><span>' + esc(f.name) + '</span>' +
+        '<button type="button" data-i="' + i + '" aria-label="' + esc(t("fileRemove")) + '">×</button></span>';
+    }).join("");
+  }
+
   function updateMsg(){
     var v = els.msg.value.trim();
-    if(v){
-      els.msgSend.href = wa() + "?text=" + encodeURIComponent(v);
+    var canShare = shareFiles();
+    if(v || msgFiles.length){
+      if(msgFiles.length && !canShare){
+        els.msgSend.href = wa() + (v ? "?text=" + encodeURIComponent(v) : "");
+        els.msgHint.hidden = false;
+        els.msgHint.textContent = t("hintPhoto");
+      } else {
+        els.msgSend.href = wa() + "?text=" + encodeURIComponent(v);
+        els.msgHint.hidden = true;
+        els.msgHint.textContent = "";
+      }
       els.msgSend.setAttribute("aria-disabled", "false");
     } else {
       els.msgSend.removeAttribute("href");
       els.msgSend.setAttribute("aria-disabled", "true");
+      els.msgHint.hidden = true;
+      els.msgHint.textContent = "";
     }
+    renderFiles();
   }
+
   els.msg.addEventListener("input", updateMsg);
+
+  els.msgFile.addEventListener("change", function(){
+    var picked = Array.prototype.slice.call(els.msgFile.files || []);
+    msgFiles = msgFiles.concat(picked);
+    els.msgFile.value = "";
+    updateMsg();
+  });
+
+  els.fileList.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-i]") : null;
+    if(!b) return;
+    msgFiles.splice(parseInt(b.getAttribute("data-i"), 10), 1);
+    updateMsg();
+  });
+
+  els.msgSend.addEventListener("click", function(e){
+    if(els.msgSend.getAttribute("aria-disabled") === "true"){ e.preventDefault(); return; }
+    if(shareFiles()){
+      e.preventDefault();
+      var text = els.msg.value.trim();
+      try {
+        navigator.share({ files: msgFiles, text: text }).catch(function(){});
+      } catch(err) {}
+    }
+  });
 
   els.q.addEventListener("input", function(){ state.q = els.q.value; filter(); });
   els.q.addEventListener("search", function(){ state.q = els.q.value; filter(); });
