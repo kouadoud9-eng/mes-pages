@@ -88,7 +88,7 @@ window.SITE = {
       title: "وثائق وأوراق للتحميل",
       title_fr: "Documents et formulaires",
       title_en: "Documents and forms",
-      unit: "ملفات", unit_fr: "fichiers", unit_en: "files",
+      unit: "ملفات", unit_fr: "fichiers", unit_en: "files", unit_one: "ملف", unit_one_fr: "fichier", unit_one_en: "file",
       items: [
         { name: "نموذج فقدان البادج", name_fr: "Oubli de badge", name_en: "Badge loss form",
           type: "DOCX", size: "1.1 MB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/oublie-de-badge.docx" },
@@ -109,7 +109,7 @@ window.SITE = {
       title: "تطبيقات للتحميل",
       title_fr: "Applications à télécharger",
       title_en: "Apps to download",
-      unit: "تطبيقات", unit_fr: "applications", unit_en: "apps",
+      unit: "تطبيقات", unit_fr: "applications", unit_en: "apps", unit_one: "تطبيق", unit_one_fr: "application", unit_one_en: "app",
       items: [
         { name: "Collaborateur Application", name_fr: "Collaborateur Application", name_en: "Collaborateur Application",
           type: "APK", size: "577 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/gestion-collaborateur.apk" }
@@ -120,7 +120,7 @@ window.SITE = {
       title: "نتائج",
       title_fr: "Résultats",
       title_en: "Results",
-      unit: "نتائج", unit_fr: "résultats", unit_en: "results",
+      unit: "نتائج", unit_fr: "résultats", unit_en: "results", unit_one: "نتيجة", unit_one_fr: "résultat", unit_one_en: "result",
       items: [
       ]
     },
@@ -129,7 +129,7 @@ window.SITE = {
       title: "إعلانات",
       title_fr: "Annonces",
       title_en: "Ads",
-      unit: "إعلانات", unit_fr: "annonces", unit_en: "ads",
+      unit: "إعلانات", unit_fr: "annonces", unit_en: "ads", unit_one: "إعلان", unit_one_fr: "annonce", unit_one_en: "ad",
       items: [
       ]
     }
