@@ -124,12 +124,13 @@
 
       (sec.items || []).forEach(function(it, ii){
         var row = el('div', {class:'item'});
+        var nameSpan = el('span', {text: it.name || '(بلا اسم)', style:'font-weight:600'});
         row.appendChild(el('div', {}, [
           el('span', {class:'num', text: String(ii+1)}),
-          el('span', {text: it.name || '(بلا اسم)', style:'font-weight:600'})
+          nameSpan
         ]));
 
-        row.appendChild(field('الاسم (عربي)', it.name, function(v){ it.name = v; }, 'مثال: استمارة طلب'));
+        row.appendChild(field('الاسم (عربي)', it.name, function(v){ it.name = v; nameSpan.textContent = v || '(بلا اسم)'; }, 'مثال: استمارة طلب'));
         row.appendChild(field('الاسم (français)', it.name_fr, function(v){ it.name_fr = v; }, 'Forme de demande'));
         row.appendChild(field('الاسم (English)', it.name_en, function(v){ it.name_en = v; }, 'Request form'));
 
@@ -165,8 +166,9 @@
         if(sec.id === 'ads'){ blank = { name:'', name_fr:'', name_en:'', desc:'', desc_fr:'', desc_en:'', price:'', price_fr:'', price_en:'', date:'', date_fr:'', date_en:'' }; }
         sec.items.push(blank);
         render();
-        var last = box.querySelectorAll('.item');
-        if(last.length) last[last.length-1].scrollIntoView({behavior:'smooth', block:'center'});
+        var secEls = box.querySelectorAll('.sec');
+        var rows = secEls[si] ? secEls[si].querySelectorAll('.item') : [];
+        if(rows.length) rows[rows.length-1].scrollIntoView({behavior:'smooth', block:'center'});
       });
       secEl.appendChild(add);
 
