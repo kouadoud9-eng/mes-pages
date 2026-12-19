@@ -268,6 +268,15 @@ window.__boot = function(){
     langs: document.getElementById("langs")
   };
 
+  function norm(v){
+    var t = String(v == null ? "" : v).toLowerCase();
+    if(t.normalize){ t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    t = t.replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]/g, "");
+    t = t.replace(/[\u0623\u0625\u0622]/g, "\u0627").replace(/\u0649/g, "\u064a").replace(/\u0629/g, "\u0647").replace(/\u0624/g, "\u0648").replace(/\u0626/g, "\u064a");
+    t = t.replace(/\u0640/g, "");
+    return t.replace(/\s+/g, " ").trim();
+  }
+
   function rowsHTML(sec){
     if(!sec.items || !sec.items.length){
       return '<div class="rowempty">' + esc(t("nothing")) + '</div>';
@@ -299,7 +308,7 @@ window.__boot = function(){
         action = '<span class="soon" title="' + esc(t("soonTitle")) + '">' + esc(t("soon")) + '</span>';
       }
 
-      var hay = [it.name, it.name_fr, it.name_en, it.desc, it.desc_fr, it.desc_en, it.type, sec.title, sec.title_fr, sec.title_en].join(" ").toLowerCase();
+      var hay = norm([it.name, it.name_fr, it.name_en, it.desc, it.desc_fr, it.desc_en, it.type, it.file, sec.title, sec.title_fr, sec.title_en].join(" "));
 
       return '<div class="row" data-search="' + esc(hay) + '">' +
         badge +
@@ -351,19 +360,23 @@ window.__boot = function(){
   }
 
   function filter(){
-    var term = state.q.trim().toLowerCase();
+    var terms = norm(state.q).split(" ").filter(function(x){ return x; });
     var total = 0;
     Array.prototype.forEach.call(els.sections.querySelectorAll(".block"), function(b){
       var shown = 0;
       Array.prototype.forEach.call(b.querySelectorAll(".row"), function(r){
-        var hit = !term || r.getAttribute("data-search").indexOf(term) !== -1;
+        var hay = r.getAttribute("data-search") || "";
+        var hit = true;
+        for(var i = 0; i < terms.length; i++){
+          if(hay.indexOf(terms[i]) === -1){ hit = false; break; }
+        }
         r.hidden = !hit;
         if(hit) shown++;
       });
-      b.style.display = (term && !shown) ? "none" : "";
+      b.style.display = (terms.length && !shown) ? "none" : "";
       total += shown;
     });
-    els.empty.classList.toggle("show", total === 0);
+    els.empty.classList.toggle("show", terms.length > 0 && total === 0);
   }
 
   els.q.addEventListener("input", function(){ state.q = els.q.value; filter(); });
