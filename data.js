@@ -29,6 +29,7 @@ window.SITE = {
       contact: "تواصل",
       download: "تحميل",
       empty: "ما كاين حتى نتيجة فهاد البحث. جرّب كلمة أخرى.",
+      nothing: "ما كاين حتى شي حاجة دابا.",
       footer: "صفحة شخصية · الملفات كتتحمّل مباشرة بلا تسجيل",
       title: "KAMAL OUADOUD · صفحة شخصية",
       waPage: "سلام، جيت من صفحة KAMAL OUADOUD. بغيت نصيفط ليك ملف ولا طلب.",
@@ -50,6 +51,7 @@ window.SITE = {
       contact: "Contact",
       download: "Télécharger",
       empty: "Aucun résultat pour cette recherche. Essayez un autre mot.",
+      nothing: "Rien pour le moment.",
       footer: "Page personnelle · les fichiers se téléchargent directement, sans inscription",
       title: "KAMAL OUADOUD · page personnelle",
       waPage: "Bonjour, je viens de la page KAMAL OUADOUD. Je voudrais vous envoyer un fichier ou une demande.",
@@ -71,6 +73,7 @@ window.SITE = {
       contact: "Contact",
       download: "Download",
       empty: "No result for this search. Try another word.",
+      nothing: "Nothing here yet.",
       footer: "Personal page · files download directly, no sign-up",
       title: "KAMAL OUADOUD · personal page",
       waPage: "Hello, I came from the KAMAL OUADOUD page. I would like to send you a file or a request.",
@@ -93,14 +96,12 @@ window.SITE = {
           type: "PNG", size: "424 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/confirmation-presence-astreinte.png" },
         { name: "تخطيط العطل 2026 — المحطة الطرفية", name_fr: "Planning des congés 2026 — Station Terminale", name_en: "Leave plan 2026 — Terminal Station",
           type: "PNG", size: "118 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/planning-conges-2026.png" },
-        { name: "استمارة طلب (نموذج فارغ)", name_fr: "Formulaire de demande (vierge)", name_en: "Request form (blank)",
-          type: "PDF", size: "240 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
-        { name: "لائحة الأسعار", name_fr: "Liste des prix", name_en: "Price list",
-          type: "PDF", size: "180 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
-        { name: "نموذج فاتورة", name_fr: "Modèle de facture", name_en: "Invoice template",
-          type: "XLSX", size: "86 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
-        { name: "دليل الاستعمال", name_fr: "Guide d'utilisation", name_en: "User guide",
-          type: "PDF", size: "1.2 MB", date: "نونبر 2026", date_fr: "nov. 2026", date_en: "Nov 2026", file: "" }
+        { name: "التسجيل والاختيار التربوي — السنة الأولى إعدادي", name_fr: "Inscriptions et choix pédagogiques — 1ère année collège (1AC)", name_en: "Enrolment and course choices — 1st year middle school (1AC)",
+          type: "PNG", size: "1.0 MB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/inscriptions-1ac.png" },
+        { name: "تخطيط العطل — دجنبر 2025", name_fr: "Planning des congés — Décembre 2025", name_en: "Leave plan — December 2025",
+          type: "PNG", size: "360 KB", date: "دجنبر 2025", date_fr: "déc. 2025", date_en: "Dec 2025", file: "files/planning-conges-decembre-2025.png" },
+        { name: "مبرر الغياب / فقدان البادج", name_fr: "Justification d'absence / oubli de badge", name_en: "Absence justification / badge loss",
+          type: "PNG", size: "365 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/justification-absence-badge.png" }
       ]
     },
     {
@@ -111,10 +112,7 @@ window.SITE = {
       unit: "تطبيقات", unit_fr: "applications", unit_en: "apps",
       items: [
         { name: "Collaborateur Application", name_fr: "Collaborateur Application", name_en: "Collaborateur Application",
-          type: "APK", size: "577 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/gestion-collaborateur.apk" },
-        { name: "Gestion des personnes v4.0", type: "APK", size: "3.4 MB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
-        { name: "Performance Pipeline v2.2",  type: "APK", size: "2.8 MB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
-        { name: "Suivi des actions v1.3",     type: "APK", size: "2.1 MB", date: "نونبر 2026", date_fr: "nov. 2026", date_en: "Nov 2026", file: "" }
+          type: "APK", size: "577 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/gestion-collaborateur.apk" }
       ]
     },
     {
@@ -124,12 +122,6 @@ window.SITE = {
       title_en: "Results",
       unit: "نتائج", unit_fr: "résultats", unit_en: "results",
       items: [
-        { name: "نتائج الدورة", name_fr: "Résultats de la session", name_en: "Session results",
-          type: "PDF", size: "420 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
-        { name: "جدول الترتيب", name_fr: "Classement", name_en: "Standings",
-          type: "PDF", size: "96 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
-        { name: "صور و ملفات", name_fr: "Photos et fichiers", name_en: "Photos and files",
-          type: "ZIP", size: "12 MB", date: "نونبر 2026", date_fr: "nov. 2026", date_en: "Nov 2026", file: "" }
       ]
     },
     {
@@ -139,28 +131,6 @@ window.SITE = {
       title_en: "Ads",
       unit: "إعلانات", unit_fr: "annonces", unit_en: "ads",
       items: [
-        { name: "سداري مونس 33 بالقياس", name_fr: "Sedari mousse 33 sur mesure", name_en: "Custom foam sedari 33",
-          desc: "مونس 33، تنجاد بالقياس، توصيل فالجديدة",
-          desc_fr: "Mousse 33, fait sur mesure, livraison à El Jadida",
-          desc_en: "Foam 33, made to measure, delivery in El Jadida",
-          price: "450 DH", price_fr: "450 DH", price_en: "450 DH",
-          date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026" },
-        { name: "تطبيق للهاتف على القياس", name_fr: "Application mobile sur mesure", name_en: "Custom phone app",
-          desc: "تطبيق خدام بلا إنترنت، للخدمة ولا للمحل",
-          desc_fr: "Application qui marche sans internet, pour le travail ou le local",
-          desc_en: "App that works offline, for work or a shop",
-          price: "900 DH", price_fr: "900 DH", price_en: "900 DH",
-          date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026" },
-        { name: "إصلاح بيسي و تيليفون", name_fr: "Réparation PC et téléphone", name_en: "PC and phone repair",
-          desc: "تشخيص و إصلاح", desc_fr: "Diagnostic et réparation", desc_en: "Diagnosis and repair",
-          price: "150 DH", price_fr: "150 DH", price_en: "150 DH", price_from: true,
-          date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026" },
-        { name: "مكينة قص العشب", name_fr: "Tondeuse à gazon", name_en: "Lawn mower",
-          desc: "مستعملة، حالة مزيانة، معاها الكابل",
-          desc_fr: "Occasion, bon état, avec le câble",
-          desc_en: "Used, good condition, cable included",
-          price: "1 200 DH", price_fr: "1 200 DH", price_en: "1 200 DH",
-          date: "نونبر 2026", date_fr: "nov. 2026", date_en: "Nov 2026" }
       ]
     }
   ]
