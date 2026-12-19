@@ -87,6 +87,8 @@ window.SITE = {
       title_en: "Documents and forms",
       unit: "ملفات", unit_fr: "fichiers", unit_en: "files",
       items: [
+        { name: "نموذج فقدان البادج", name_fr: "Oubli de badge", name_en: "Badge loss form",
+          type: "DOCX", size: "1.1 MB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/oublie-de-badge.docx" },
         { name: "استمارة طلب (نموذج فارغ)", name_fr: "Formulaire de demande (vierge)", name_en: "Request form (blank)",
           type: "PDF", size: "240 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
         { name: "لائحة الأسعار", name_fr: "Liste des prix", name_en: "Price list",
