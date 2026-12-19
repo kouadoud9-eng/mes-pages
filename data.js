@@ -112,7 +112,11 @@ window.SITE = {
       unit: "تطبيقات", unit_fr: "applications", unit_en: "apps", unit_one: "تطبيق", unit_one_fr: "application", unit_one_en: "app",
       items: [
         { name: "Collaborateur Application", name_fr: "Collaborateur Application", name_en: "Collaborateur Application",
-          type: "APK", size: "577 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/gestion-collaborateur.apk" }
+          type: "APK", size: "577 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/gestion-collaborateur.apk" },
+        { name: "الدليل الكامل — من الألف إلى الياء", name_fr: "Guide complet — de A à Z", name_en: "Full guide — A to Z",
+          type: "MP4", size: "11.9 MB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/guide-1.mp4" },
+        { name: "الأدوار والسيرفر", name_fr: "Les rôles et le serveur local", name_en: "Roles and the local server",
+          type: "MP4", size: "3.6 MB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/guide-2.mp4" }
       ]
     },
     {
