@@ -239,8 +239,8 @@ window.__boot = function(){
       return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
     });
   }
-  function wa(msg){
-    return "https://wa.me/" + encodeURIComponent(S.phone) + "?text=" + encodeURIComponent(msg);
+  function wa(){
+    return "https://wa.me/" + encodeURIComponent(String(S.phone).replace(/[^0-9]/g, ""));
   }
 
   var ICONS = {
