@@ -27,6 +27,24 @@
   }
   .wrap{max-width:560px;margin:0 auto}
 
+  /* ---------- message card ---------- */
+  .msgcard{
+    margin:14px 12px 0;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:12px;box-shadow:0 2px 8px -5px rgba(27,94,63,.25);
+  }
+  .msgt{margin:0 0 8px;font-size:13.5px;font-weight:700;color:var(--green)}
+  .msgrow{display:flex;align-items:center;gap:8px}
+  #msg{
+    flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:11px;
+    padding:10px 11px;font:inherit;font-size:13.5px;color:var(--ink);
+  }
+  #msg:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,94,63,.12)}
+  .msgbtn{
+    flex:none;background:var(--green);color:var(--cream);border-radius:11px;
+    padding:10px 15px;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap;
+  }
+  .msgbtn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
   /* ---------- header ---------- */
   .top{
     background:linear-gradient(175deg,#1B5E3F 0%,#175337 70%,#14492F 100%);
@@ -192,6 +210,14 @@
     </div>
   </header>
 
+  <section class="msgcard" id="msgcard">
+    <h2 class="msgt" id="msgTitle"></h2>
+    <div class="msgrow">
+      <input id="msg" type="text" autocomplete="off" aria-label="">
+      <a class="msgbtn" id="msgSend" aria-disabled="true" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+
   <div class="lbl"><h2 id="sectionsLabel"></h2><span id="secCount"></span></div>
   <nav class="tiles" id="tiles" aria-label="Sections"></nav>
 
@@ -264,6 +290,9 @@ window.__boot = function(){
     tiles: document.getElementById("tiles"),
     sections: document.getElementById("sections"),
     empty: document.getElementById("empty"),
+    msg: document.getElementById("msg"),
+    msgSend: document.getElementById("msgSend"),
+    msgTitle: document.getElementById("msgTitle"),
     foot: document.getElementById("foot"),
     langs: document.getElementById("langs")
   };
@@ -329,6 +358,11 @@ window.__boot = function(){
     els.q.setAttribute("aria-label", t("searchLabel"));
     els.sendTop.href = wa(t("waPage"));
     els.sendTopLabel.textContent = t("send");
+    els.msgTitle.textContent = t("msgTitle");
+    els.msg.placeholder = t("msgPlaceholder");
+    els.msg.setAttribute("aria-label", t("msgPlaceholder"));
+    els.msgSend.textContent = t("msgSend");
+    updateMsg();
     els.sectionsLabel.textContent = t("sections");
     els.secCount.textContent = t("sectionsCount").replace("{n}", S.sections.length);
     els.empty.textContent = t("empty");
@@ -378,6 +412,18 @@ window.__boot = function(){
     });
     els.empty.classList.toggle("show", terms.length > 0 && total === 0);
   }
+
+  function updateMsg(){
+    var v = els.msg.value.trim();
+    if(v){
+      els.msgSend.href = wa() + "?text=" + encodeURIComponent(v);
+      els.msgSend.setAttribute("aria-disabled", "false");
+    } else {
+      els.msgSend.removeAttribute("href");
+      els.msgSend.setAttribute("aria-disabled", "true");
+    }
+  }
+  els.msg.addEventListener("input", updateMsg);
 
   els.q.addEventListener("input", function(){ state.q = els.q.value; filter(); });
   els.q.addEventListener("search", function(){ state.q = els.q.value; filter(); });
