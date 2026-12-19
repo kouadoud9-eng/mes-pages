@@ -203,10 +203,6 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6" stroke="#6E7F6E" stroke-width="2.1"/><path d="M15.6 15.6L21 21" stroke="#6E7F6E" stroke-width="2.1" stroke-linecap="round"/></svg>
         <input id="q" type="search" inputmode="search" autocomplete="off" aria-label="">
       </div>
-      <a class="send" id="sendTop" href="#" target="_blank" rel="noopener">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 003.4 17L2 22l5.2-1.4A9.8 9.8 0 1012 2.2z" fill="#1B5E3F"/><path d="M9.1 7.5c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.4 0 .7.4.7 1 1.3 1.7 1.7.3.2.5.1.7-.1l.6-.6c.2-.2.4-.2.7-.1l1.6.7c.4.2.4.4.4.6v.5c0 .3-.1.6-.4.8-.4.3-.9.5-1.4.5-2.5 0-5.9-3.4-5.9-5.9 0-.6.1-1.1.4-1.6z" fill="#FAF5E9"/></svg>
-        <span id="sendTopLabel"></span>
-      </a>
     </div>
   </header>
 
@@ -283,8 +279,6 @@ window.__boot = function(){
     chip: document.getElementById("chip"),
     sub: document.getElementById("sub"),
     q: document.getElementById("q"),
-    sendTop: document.getElementById("sendTop"),
-    sendTopLabel: document.getElementById("sendTopLabel"),
     sectionsLabel: document.getElementById("sectionsLabel"),
     secCount: document.getElementById("secCount"),
     tiles: document.getElementById("tiles"),
@@ -356,8 +350,6 @@ window.__boot = function(){
     els.sub.textContent = t("subtitle");
     els.q.placeholder = t("search");
     els.q.setAttribute("aria-label", t("searchLabel"));
-    els.sendTop.href = wa(t("waPage"));
-    els.sendTopLabel.textContent = t("send");
     els.msgTitle.textContent = t("msgTitle");
     els.msg.placeholder = t("msgPlaceholder");
     els.msg.setAttribute("aria-label", t("msgPlaceholder"));
@@ -380,7 +372,6 @@ window.__boot = function(){
       return '<section class="block" id="' + esc(sec.id) + '">' +
         '<div class="sechead"><h2>' + esc(pick(sec, "title")) + '</h2><span>' + sec.items.length + ' ' + esc(unitFor(sec)) + '</span></div>' +
         '<div class="list">' + rowsHTML(sec) + '</div>' +
-        '<a class="sendbtn" href="' + wa(t("waSection").replace("{s}", pick(sec, "title"))) + '" target="_blank" rel="noopener">' + WAICON + esc(t("sendSection")) + '</a>' +
       '</section>';
     }).join("");
 
