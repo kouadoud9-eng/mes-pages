@@ -71,6 +71,7 @@
 
 <script src="loader.js"></script>
 <script>
+window.__boot = function(){
 (function(){
   var TYPES = ["PDF","XLSX","APK","ZIP","IMG","DOCX","AUTRE"];
   var data = JSON.parse(JSON.stringify(window.SITE || {}));
@@ -205,6 +206,9 @@
 
   render();
 })();
+};
+if (window.__siteReady) window.__boot();
+else setTimeout(function(){ if(!window.__siteReady){ window.__siteReady=true; window.__boot(); } }, 4000);
 </script>
 </body>
 </html>
