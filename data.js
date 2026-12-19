@@ -110,6 +110,8 @@ window.SITE = {
       title_en: "Apps to download",
       unit: "تطبيقات", unit_fr: "applications", unit_en: "apps",
       items: [
+        { name: "Collaborateur Application", name_fr: "Collaborateur Application", name_en: "Collaborateur Application",
+          type: "APK", size: "577 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/gestion-collaborateur.apk" },
         { name: "Gestion des personnes v4.0", type: "APK", size: "3.4 MB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
         { name: "Performance Pipeline v2.2",  type: "APK", size: "2.8 MB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "" },
         { name: "Suivi des actions v1.3",     type: "APK", size: "2.1 MB", date: "نونبر 2026", date_fr: "nov. 2026", date_en: "Nov 2026", file: "" }
