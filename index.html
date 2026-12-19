@@ -227,6 +227,13 @@ window.__boot = function(){
     var v = o[base + (state.lang === "ar" ? "" : "_" + state.lang)];
     return v == null || v === "" ? (o[base] || "") : v;
   }
+  function unitFor(sec){
+    if(sec.items && sec.items.length === 1){
+      var one = pick(sec, "unit_one");
+      if(one) return one;
+    }
+    return pick(sec, "unit");
+  }
   function esc(v){
     return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
@@ -322,13 +329,13 @@ window.__boot = function(){
       return '<a class="tile" href="#' + esc(sec.id) + '">' +
         '<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' + (ICONS[sec.id] || ICONS.docs) + '</svg></span>' +
         '<h3>' + esc(pick(sec, "title")) + '</h3>' +
-        '<span class="cnt"><b>' + sec.items.length + '</b> ' + esc(pick(sec, "unit")) + '</span>' +
+        '<span class="cnt"><b>' + sec.items.length + '</b> ' + esc(unitFor(sec)) + '</span>' +
       '</a>';
     }).join("");
 
     els.sections.innerHTML = S.sections.map(function(sec){
       return '<section class="block" id="' + esc(sec.id) + '">' +
-        '<div class="sechead"><h2>' + esc(pick(sec, "title")) + '</h2><span>' + sec.items.length + ' ' + esc(pick(sec, "unit")) + '</span></div>' +
+        '<div class="sechead"><h2>' + esc(pick(sec, "title")) + '</h2><span>' + sec.items.length + ' ' + esc(unitFor(sec)) + '</span></div>' +
         '<div class="list">' + rowsHTML(sec) + '</div>' +
         '<a class="sendbtn" href="' + wa(t("waSection").replace("{s}", pick(sec, "title"))) + '" target="_blank" rel="noopener">' + WAICON + esc(t("sendSection")) + '</a>' +
       '</section>';
