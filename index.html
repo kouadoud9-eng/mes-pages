@@ -38,9 +38,6 @@
     flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:11px;
     padding:10px 11px;font:inherit;font-size:13.5px;color:var(--ink);
   }
-  textarea#msg{resize:none;height:42px;line-height:1.35;display:block;font-family:inherit}
-  .msgbtn{border:0;font-family:inherit;cursor:pointer}
-  .msgok{margin:0 0 8px;font-size:12.5px;font-weight:700;color:#1B5E3F;background:#EAF3EC;border:1px solid #CBE0D0;border-radius:10px;padding:7px 10px}
   #msg:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(27,94,63,.12)}
   .msgbtn{
     flex:none;background:var(--green);color:var(--cream);border-radius:11px;
@@ -233,26 +230,18 @@
 
   <section class="msgcard" id="msgcard">
     <h2 class="msgt" id="msgTitle"></h2>
-    <p class="msgok" id="msgOk" hidden></p>
-    <form id="msgForm" action="https://formsubmit.co/kouadoud9@gmail.com" method="post" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="Message depuis ma page">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://kouadoud9-eng.github.io/mes-pages/?sent=1">
-      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="msgrow">
-      <textarea id="msg" name="message" rows="1" autocomplete="off" aria-label=""></textarea>
-      <button class="msgbtn" id="msgSend" type="submit" aria-disabled="true"></button>
+      <input id="msg" type="text" autocomplete="off" aria-label="">
+      <a class="msgbtn" id="msgSend" aria-disabled="true" target="_blank" rel="noopener"></a>
     </div>
     <div class="msgfiles">
       <label class="addfile" id="addFileLabel">
-        <input id="msgFile" type="file" name="attachment" accept="image/*" multiple hidden>
+        <input id="msgFile" type="file" accept="image/*" multiple hidden>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke="#1B5E3F" stroke-width="1.8"/><circle cx="8.6" cy="10" r="1.6" fill="#1B5E3F"/><path d="M4.5 17.2l4.7-4.3 3.4 3.1 3-2.7 4 3.7" stroke="#1B5E3F" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <span id="addFileText"></span>
       </label>
       <div class="filelist" id="fileList"></div>
     </div>
-    </form>
     <p class="msghint" id="msgHint" hidden></p>
   </section>
 
@@ -331,8 +320,6 @@ window.__boot = function(){
     sendTop: document.getElementById("sendTop"),
     sendTopLabel: document.getElementById("sendTopLabel"),
     msgTitle: document.getElementById("msgTitle"),
-    msgForm: document.getElementById("msgForm"),
-    msgOk: document.getElementById("msgOk"),
     msgFile: document.getElementById("msgFile"),
     fileList: document.getElementById("fileList"),
     addFileText: document.getElementById("addFileText"),
@@ -406,12 +393,6 @@ window.__boot = function(){
     els.msg.placeholder = t("msgPlaceholder");
     els.msg.setAttribute("aria-label", t("msgPlaceholder"));
     els.msgSend.textContent = t("msgSend");
-    els.msg.setAttribute("placeholder", t("msgPlaceholder"));
-    if(els.msgOk){
-      var sent = /(?:^|[?&])sent=1(?:&|$)/.test(location.search);
-      els.msgOk.hidden = !sent;
-      if(sent) els.msgOk.textContent = t("msgSent");
-    }
     els.addFileText.textContent = t("addFile");
     updateMsg();
     els.sectionsLabel.textContent = t("sections");
@@ -476,23 +457,26 @@ window.__boot = function(){
     }).join("");
   }
 
-  function syncInput(){
-    try{
-      var dt = new DataTransfer();
-      msgFiles.forEach(function(f){ dt.items.add(f); });
-      els.msgFile.files = dt.files;
-    }catch(err){}
-  }
-
   function updateMsg(){
     var v = els.msg.value.trim();
+    var canShare = shareFiles();
     if(v || msgFiles.length){
+      if(msgFiles.length && !canShare){
+        els.msgSend.href = wa() + (v ? "?text=" + encodeURIComponent(v) : "");
+        els.msgHint.hidden = false;
+        els.msgHint.textContent = t("hintPhoto");
+      } else {
+        els.msgSend.href = wa() + "?text=" + encodeURIComponent(v);
+        els.msgHint.hidden = true;
+        els.msgHint.textContent = "";
+      }
       els.msgSend.setAttribute("aria-disabled", "false");
     } else {
+      els.msgSend.removeAttribute("href");
       els.msgSend.setAttribute("aria-disabled", "true");
+      els.msgHint.hidden = true;
+      els.msgHint.textContent = "";
     }
-    els.msgHint.hidden = true;
-    els.msgHint.textContent = "";
     renderFiles();
   }
 
@@ -501,7 +485,7 @@ window.__boot = function(){
   els.msgFile.addEventListener("change", function(){
     var picked = Array.prototype.slice.call(els.msgFile.files || []);
     msgFiles = msgFiles.concat(picked);
-    syncInput();
+    els.msgFile.value = "";
     updateMsg();
   });
 
@@ -509,13 +493,18 @@ window.__boot = function(){
     var b = e.target.closest ? e.target.closest("button[data-i]") : null;
     if(!b) return;
     msgFiles.splice(parseInt(b.getAttribute("data-i"), 10), 1);
-    syncInput();
     updateMsg();
   });
 
-  els.msgForm.addEventListener("submit", function(e){
+  els.msgSend.addEventListener("click", function(e){
     if(els.msgSend.getAttribute("aria-disabled") === "true"){ e.preventDefault(); return; }
-    els.msgSend.setAttribute("aria-disabled", "true");
+    if(shareFiles()){
+      e.preventDefault();
+      var text = els.msg.value.trim();
+      try {
+        navigator.share({ files: msgFiles, text: text }).catch(function(){});
+      } catch(err) {}
+    }
   });
 
   els.q.addEventListener("input", function(){ state.q = els.q.value; filter(); });
