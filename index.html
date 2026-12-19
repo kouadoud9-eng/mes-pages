@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B5E3F">
+<title>KAMAL OUADOUD · صفحة شخصية</title>
+<meta name="description" content="صفحة شخصية: وثائق، تطبيقات، نتائج و إعلانات للتحميل.">
+<style>
+  :root{
+    --green:#1B5E3F;
+    --green-2:#14492F;
+    --cream:#FAF5E9;
+    --card:#FFFDF6;
+    --line:#E9DFC6;
+    --ink:#22301F;
+    --muted:#8A9179;
+    --muted-2:#9A8F73;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+    font-size:15px;line-height:1.5;min-height:100vh;padding-bottom:28px;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  .top{
+    background:linear-gradient(175deg,#1B5E3F 0%,#175337 70%,#14492F 100%);
+    color:var(--cream);padding:14px 16px 18px;
+    border-radius:0 0 26px 26px;
+    box-shadow:0 6px 16px -6px rgba(27,94,63,.45);
+  }
+  .toprow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;min-width:0;
+    background:rgba(250,245,233,.14);
+    border:1px solid rgba(250,245,233,.22);
+    color:#EFE7D2;font-size:11.5px;padding:4px 10px;border-radius:999px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .langs{
+    display:inline-flex;align-items:center;gap:2px;flex:none;
+    background:rgba(250,245,233,.14);border:1px solid rgba(250,245,233,.22);
+    border-radius:999px;padding:2px;
+  }
+  .langs button{
+    border:0;background:transparent;color:#EFE7D2;font:inherit;
+    font-size:11px;font-weight:700;line-height:1;padding:6px 7px;border-radius:999px;
+    min-width:27px;cursor:pointer;
+  }
+  .langs button.on{background:var(--cream);color:var(--green)}
+  h1{font-size:25px;line-height:1.1;letter-spacing:2.2px;font-weight:700;color:#fff}
+  .sub{font-size:13px;color:#DCE8DD;margin-top:6px}
+  .searchrow{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .search{
+    flex:1;min-width:0;display:flex;align-items:center;gap:9px;
+    background:var(--cream);border-radius:12px;padding:0 12px;height:44px;
+    box-shadow:0 2px 6px rgba(0,0,0,.14) inset;
+  }
+  .search svg{flex:none;opacity:.75}
+  .search input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font:inherit;font-size:13.5px;color:#22301F;height:100%;
+  }
+  .search input::placeholder{color:#8C9A8C}
+  .send{
+    flex:none;display:inline-flex;align-items:center;gap:6px;height:44px;
+    background:var(--cream);color:var(--green);text-decoration:none;
+    font-size:12.5px;font-weight:700;padding:0 12px;border-radius:12px;
+    box-shadow:0 3px 8px -3px rgba(0,0,0,.4);white-space:nowrap;
+  }
+  .send:active{transform:translateY(1px)}
+
+  /* ---------- section tiles ---------- */
+  .lbl{display:flex;align-items:baseline;justify-content:space-between;margin:16px 18px 9px}
+  .lbl h2{font-size:13.5px;color:var(--green);font-weight:700}
+  .lbl span{font-size:11.5px;color:var(--muted-2)}
+
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+  .tile{
+    display:flex;flex-direction:column;justify-content:center;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:13px 12px;min-height:106px;text-decoration:none;color:inherit;
+    box-shadow:0 3px 8px -3px rgba(60,70,45,.18);
+  }
+  .tile:active{background:#FBF7EC}
+  .tile .ic{
+    width:36px;height:36px;border-radius:12px;background:var(--green);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 9px -4px rgba(27,94,63,.7);
+  }
+  .tile h3{font-size:12.5px;line-height:1.45;margin-top:9px;font-weight:700;color:var(--ink)}
+  .tile .cnt{font-size:11px;color:var(--muted);margin-top:3px}
+  .tile .cnt b{color:var(--green);font-weight:700}
+
+  /* ---------- sections list ---------- */
+  section.block{padding:0 16px;margin-top:22px;scroll-margin-top:12px}
+  .sechead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px}
+  .sechead h2{font-size:13.5px;color:var(--green);font-weight:700}
+  .sechead span{font-size:11.5px;color:var(--muted-2)}
+
+  .list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 8px -3px rgba(60,70,45,.16)}
+  .row{display:flex;align-items:center;gap:10px;padding:10px 11px;border-bottom:1px solid #F0E9D6;min-height:58px}
+  .row:last-child{border-bottom:none}
+  .row[hidden]{display:none}
+  .badge{
+    flex:none;width:40px;height:40px;border-radius:11px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:8.5px;font-weight:700;letter-spacing:.4px;
+    background:#F1EAD6;color:#6E7A5F;font-family:"Segoe UI",Arial,sans-serif;
+  }
+  .badge.pdf{background:#F6E4DC;color:#A9482E}
+  .badge.xlsx{background:#E3EEE2;color:#1B5E3F}
+  .badge.apk{background:#E7E7F1;color:#4A4B7A}
+  .badge.zip{background:#EFE7D9;color:#7A6535}
+  .badge.ad{background:#E7EFE6;color:#1B5E3F}
+  .meta{flex:1;min-width:0}
+  .meta .nm{font-size:13px;font-weight:600;color:var(--ink);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+  .meta .sz{font-size:11px;color:var(--muted);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .meta .sz i{font-style:normal;color:#C2BAA2}
+  .meta .sz .n{direction:ltr;unicode-bidi:isolate}
+  .meta .sz .p{color:var(--green);font-weight:700;unicode-bidi:isolate}
+  .meta .sz .pf{font-weight:600}
+  .meta .ds{font-size:11px;color:var(--muted);margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+  .dl{
+    flex:none;width:32px;height:32px;border-radius:50%;
+    border:1px solid #DCD3BB;background:var(--cream);color:var(--green);
+    display:flex;align-items:center;justify-content:center;text-decoration:none;
+  }
+  .dl:active{background:#F1EAD6}
+  .soon{
+    flex:none;height:24px;padding:0 8px;border-radius:999px;
+    border:1px dashed #D8CFB6;color:#A9A28C;background:transparent;
+    display:inline-flex;align-items:center;font-size:10px;font-weight:600;white-space:nowrap;
+  }
+  .cta{
+    flex:none;display:inline-flex;align-items:center;gap:5px;
+    background:var(--green);color:#fff;text-decoration:none;
+    font-size:11.5px;font-weight:700;padding:0 10px;height:32px;border-radius:9px;
+    box-shadow:0 3px 7px -3px rgba(27,94,63,.65);white-space:nowrap;
+  }
+
+  .sendbtn{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    margin-top:10px;min-height:44px;border-radius:12px;
+    border:1px solid #D8CFB6;background:#FBF6E9;color:var(--green);
+    font-size:12.5px;font-weight:700;text-decoration:none;
+  }
+  .sendbtn:active{background:#F1EAD6}
+
+  .empty{
+    display:none;margin:26px 18px;padding:22px 16px;text-align:center;
+    border:1px dashed #DCD3BB;border-radius:16px;color:var(--muted);font-size:13px;
+  }
+  .empty.show{display:block}
+
+  footer{margin:26px 18px 0;text-align:center;color:#9A9078;font-size:11.5px;line-height:1.8}
+  footer b{color:var(--green);letter-spacing:1.2px;font-family:"Segoe UI",Arial,sans-serif}
+
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="toprow">
+      <span class="chip" id="chip"></span>
+      <div class="langs" id="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" aria-pressed="true">ع</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <h1>KAMAL OUADOUD</h1>
+    <p class="sub" id="sub"></p>
+    <div class="searchrow">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.6" stroke="#6E7F6E" stroke-width="2.1"/><path d="M15.6 15.6L21 21" stroke="#6E7F6E" stroke-width="2.1" stroke-linecap="round"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" aria-label="">
+      </div>
+      <a class="send" id="sendTop" href="#" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 003.4 17L2 22l5.2-1.4A9.8 9.8 0 1012 2.2z" fill="#1B5E3F"/><path d="M9.1 7.5c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.4 0 .7.4.7 1 1.3 1.7 1.7.3.2.5.1.7-.1l.6-.6c.2-.2.4-.2.7-.1l1.6.7c.4.2.4.4.4.6v.5c0 .3-.1.6-.4.8-.4.3-.9.5-1.4.5-2.5 0-5.9-3.4-5.9-5.9 0-.6.1-1.1.4-1.6z" fill="#FAF5E9"/></svg>
+        <span id="sendTopLabel"></span>
+      </a>
+    </div>
+  </header>
+
+  <div class="lbl"><h2 id="sectionsLabel"></h2><span id="secCount"></span></div>
+  <nav class="tiles" id="tiles" aria-label="Sections"></nav>
+
+  <main id="sections"></main>
+
+  <div class="empty" id="empty"></div>
+
+  <footer id="foot"></footer>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var S = window.SITE;
+  var root = document.documentElement;
+  var KEY = "kouadoud-lang";
+  var LANGS = ["ar","fr","en"];
+  var state = { lang: "ar", q: "" };
+
+  if(!S || !S.sections){
+    document.getElementById("sections").innerHTML = "<p style=\"padding:24px;text-align:center\">data.js</p>";
+    return;
+  }
+
+  function t(k){
+    var pack = S.i18n[state.lang] || S.i18n.ar;
+    return (pack && pack[k] != null) ? pack[k] : (S.i18n.ar[k] || "");
+  }
+  function pick(o, base){
+    var v = o[base + (state.lang === "ar" ? "" : "_" + state.lang)];
+    return v == null || v === "" ? (o[base] || "") : v;
+  }
+  function esc(v){
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function wa(msg){
+    return "https://wa.me/" + encodeURIComponent(S.phone) + "?text=" + encodeURIComponent(msg);
+  }
+
+  var ICONS = {
+    docs:'<path d="M14 3H7.5A1.5 1.5 0 006 4.5v15A1.5 1.5 0 007.5 21h9a1.5 1.5 0 001.5-1.5V7l-4-4z" stroke="#FAF5E9" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.8 3.2V7.2h4" stroke="#FAF5E9" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 12.4h6.4M8.8 15.8h6.4" stroke="#FAF5E9" stroke-width="1.7" stroke-linecap="round"/>',
+    apps:'<rect x="6.2" y="2.6" width="11.6" height="18.8" rx="2.6" stroke="#FAF5E9" stroke-width="1.7"/><path d="M10.4 5.4h3.2" stroke="#FAF5E9" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="18" r="1.15" fill="#FAF5E9"/>',
+    results:'<path d="M4.6 20.4V13m4.9 7.4V9.2m4.9 11.2V15m4.9 5.4V4.6" stroke="#FAF5E9" stroke-width="1.9" stroke-linecap="round"/>',
+    ads:'<path d="M12.6 3.2h6.2a2 2 0 012 2v6.2a2 2 0 01-.6 1.4l-8 8a2 2 0 01-2.8 0l-6.2-6.2a2 2 0 010-2.8l8-8a2 2 0 011.4-.6z" stroke="#FAF5E9" stroke-width="1.7" stroke-linejoin="round"/><circle cx="15.4" cy="8.6" r="1.5" stroke="#FAF5E9" stroke-width="1.5"/>'
+  };
+  var TAG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12.6 3.2h6.2a2 2 0 012 2v6.2a2 2 0 01-.6 1.4l-8 8a2 2 0 01-2.8 0l-6.2-6.2a2 2 0 010-2.8l8-8a2 2 0 011.4-.6z" stroke="#1B5E3F" stroke-width="1.7" stroke-linejoin="round"/><circle cx="15.4" cy="8.6" r="1.5" stroke="#1B5E3F" stroke-width="1.5"/></svg>';
+  var DL = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.4 10.6L12 15.2l4.6-4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.4h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var WAICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 003.4 17L2 22l5.2-1.4A9.8 9.8 0 1012 2.2z" fill="#FAF5E9"/><path d="M9.1 7.5c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.4 0 .7.4.7 1 1.3 1.7 1.7.3.2.5.1.7-.1l.6-.6c.2-.2.4-.2.7-.1l1.6.7c.4.2.4.4.4.6v.5c0 .3-.1.6-.4.8-.4.3-.9.5-1.4.5-2.5 0-5.9-3.4-5.9-5.9 0-.6.1-1.1.4-1.6z" fill="#1B5E3F"/></svg>';
+
+  var els = {
+    chip: document.getElementById("chip"),
+    sub: document.getElementById("sub"),
+    q: document.getElementById("q"),
+    sendTop: document.getElementById("sendTop"),
+    sendTopLabel: document.getElementById("sendTopLabel"),
+    sectionsLabel: document.getElementById("sectionsLabel"),
+    secCount: document.getElementById("secCount"),
+    tiles: document.getElementById("tiles"),
+    sections: document.getElementById("sections"),
+    empty: document.getElementById("empty"),
+    foot: document.getElementById("foot"),
+    langs: document.getElementById("langs")
+  };
+
+  function rowsHTML(sec){
+    return sec.items.map(function(it){
+      var isAd = !!it.price;
+      var badge = isAd
+        ? '<span class="badge ad" aria-hidden="true">' + TAG + '</span>'
+        : (it.type ? '<span class="badge ' + esc(it.type.toLowerCase()) + '">' + esc(it.type) + '</span>' : "");
+
+      var bits = [];
+      if(it.price){
+        var priceHTML = '<span class="p">';
+        if(it.price_from) priceHTML += '<span class="pf">' + esc(t("from")) + '</span> ';
+        priceHTML += '<bdi dir="ltr">' + esc(pick(it, "price")) + '</bdi></span>';
+        bits.push(priceHTML);
+      }
+      if(it.size)  bits.push('<span class="n">' + esc(it.size) + '</span>');
+      if(it.date)  bits.push('<span>' + esc(pick(it, "date")) + '</span>');
+      var meta = bits.length ? '<div class="sz">' + bits.join("<i>·</i>") + '</div>' : "";
+      var desc = it.desc ? '<div class="ds">' + esc(pick(it, "desc")) + '</div>' : "";
+
+      var action;
+      if(isAd){
+        action = '<a class="cta" href="' + wa(t("waAd").replace("{s}", pick(it, "name"))) + '" target="_blank" rel="noopener">' + WAICON + esc(t("contact")) + '</a>';
+      } else if(it.file){
+        action = '<a class="dl" href="' + esc(it.file) + '" download aria-label="' + esc(t("download")) + ' ' + esc(pick(it, "name")) + '">' + DL + '</a>';
+      } else {
+        action = '<span class="soon" title="' + esc(t("soonTitle")) + '">' + esc(t("soon")) + '</span>';
+      }
+
+      var hay = [it.name, it.name_fr, it.name_en, it.desc, it.desc_fr, it.desc_en, it.type, sec.title, sec.title_fr, sec.title_en].join(" ").toLowerCase();
+
+      return '<div class="row" data-search="' + esc(hay) + '">' +
+        badge +
+        '<div class="meta"><div class="nm">' + esc(pick(it, "name")) + '</div>' + desc + meta + '</div>' +
+        action +
+      '</div>';
+    }).join("");
+  }
+
+  function render(){
+    root.lang = state.lang;
+    root.dir = state.lang === "ar" ? "rtl" : "ltr";
+    document.title = t("title");
+
+    els.chip.textContent = t("chip");
+    els.sub.textContent = t("subtitle");
+    els.q.placeholder = t("search");
+    els.q.setAttribute("aria-label", t("searchLabel"));
+    els.sendTop.href = wa(t("waPage"));
+    els.sendTopLabel.textContent = t("send");
+    els.sectionsLabel.textContent = t("sections");
+    els.secCount.textContent = t("sectionsCount").replace("{n}", S.sections.length);
+    els.empty.textContent = t("empty");
+    els.foot.innerHTML = "<b>" + esc(S.name) + "</b><br>" + esc(t("footer"));
+
+    els.tiles.innerHTML = S.sections.map(function(sec){
+      return '<a class="tile" href="#' + esc(sec.id) + '">' +
+        '<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' + (ICONS[sec.id] || ICONS.docs) + '</svg></span>' +
+        '<h3>' + esc(pick(sec, "title")) + '</h3>' +
+        '<span class="cnt"><b>' + sec.items.length + '</b> ' + esc(pick(sec, "unit")) + '</span>' +
+      '</a>';
+    }).join("");
+
+    els.sections.innerHTML = S.sections.map(function(sec){
+      return '<section class="block" id="' + esc(sec.id) + '">' +
+        '<div class="sechead"><h2>' + esc(pick(sec, "title")) + '</h2><span>' + sec.items.length + ' ' + esc(pick(sec, "unit")) + '</span></div>' +
+        '<div class="list">' + rowsHTML(sec) + '</div>' +
+        '<a class="sendbtn" href="' + wa(t("waSection").replace("{s}", pick(sec, "title"))) + '" target="_blank" rel="noopener">' + WAICON + esc(t("sendSection")) + '</a>' +
+      '</section>';
+    }).join("");
+
+    Array.prototype.forEach.call(els.langs.querySelectorAll("button"), function(b){
+      var on = b.getAttribute("data-lang") === state.lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    filter();
+  }
+
+  function filter(){
+    var term = state.q.trim().toLowerCase();
+    var total = 0;
+    Array.prototype.forEach.call(els.sections.querySelectorAll(".block"), function(b){
+      var shown = 0;
+      Array.prototype.forEach.call(b.querySelectorAll(".row"), function(r){
+        var hit = !term || r.getAttribute("data-search").indexOf(term) !== -1;
+        r.hidden = !hit;
+        if(hit) shown++;
+      });
+      b.style.display = shown ? "" : "none";
+      total += shown;
+    });
+    els.empty.classList.toggle("show", total === 0);
+  }
+
+  els.q.addEventListener("input", function(){ state.q = els.q.value; filter(); });
+  els.q.addEventListener("search", function(){ state.q = els.q.value; filter(); });
+
+  els.langs.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-lang]") : null;
+    if(!b) return;
+    var lang = b.getAttribute("data-lang");
+    if(LANGS.indexOf(lang) === -1 || lang === state.lang) return;
+    state.lang = lang;
+    try{ localStorage.setItem(KEY, lang); }catch(err){}
+    render();
+  });
+
+  try{
+    var saved = localStorage.getItem(KEY);
+    if(saved && LANGS.indexOf(saved) !== -1) state.lang = saved;
+  }catch(err){}
+
+  render();
+})();
+</script>
+</body>
+</html>
