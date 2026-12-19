@@ -105,6 +105,7 @@
 
   .list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 8px -3px rgba(60,70,45,.16)}
   .row{display:flex;align-items:center;gap:10px;padding:10px 11px;border-bottom:1px solid #F0E9D6;min-height:58px}
+  .rowempty{padding:16px 12px;text-align:center;color:#6b7a72;font-size:13px}
   .row:last-child{border-bottom:none}
   .row[hidden]{display:none}
   .badge{
@@ -261,6 +262,9 @@ window.__boot = function(){
   };
 
   function rowsHTML(sec){
+    if(!sec.items || !sec.items.length){
+      return '<div class="rowempty">' + esc(t("nothing")) + '</div>';
+    }
     return sec.items.map(function(it){
       var isAd = !!it.price;
       var badge = isAd
@@ -349,7 +353,7 @@ window.__boot = function(){
         r.hidden = !hit;
         if(hit) shown++;
       });
-      b.style.display = shown ? "" : "none";
+      b.style.display = (term && !shown) ? "none" : "";
       total += shown;
     });
     els.empty.classList.toggle("show", total === 0);
