@@ -122,7 +122,17 @@ window.SITE = {
         { name: "تخطيط العطل — دجنبر 2025", name_fr: "Planning des congés — Décembre 2025", name_en: "Leave plan — December 2025",
           type: "PNG", size: "360 KB", date: "دجنبر 2025", date_fr: "déc. 2025", date_en: "Dec 2025", file: "files/planning-conges-decembre-2025.png" },
         { name: "مبرر الغياب / فقدان البادج", name_fr: "Justification d'absence / oubli de badge", name_en: "Absence justification / badge loss",
-          type: "PNG", size: "365 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/justification-absence-badge.png" }
+          type: "PNG", size: "365 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/justification-absence-badge.png" },
+        { name: "تبرير الساعات الإضافية المنجزة", name_fr: "Justification des heures supplémentaires", name_en: "Overtime justification",
+          type: "XLSX", size: "30 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/justification-heures-supplementaires.xlsx" },
+        { name: "بيان انطلاقات العطل — TAMCA", name_fr: "État des départs en congé — TAMCA", name_en: "Leave departures — TAMCA",
+          type: "XLS", size: "34 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/depart-en-conge-tamca.xls" },
+        { name: "بيان انطلاقات العطل — OE", name_fr: "État des départs en congé — OE", name_en: "Leave departures — OE",
+          type: "XLSX", size: "32 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/depart-en-conge-oe.xlsx" },
+        { name: "طلب شهادة العمل / الأجرة", name_fr: "Demande d'attestation de travail / salaire", name_en: "Work / salary certificate request",
+          type: "DOCX", size: "52 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/demande-attestation-travail-salaire.docx" },
+        { name: "بطاقة الحركة / تغيير المنصب", name_fr: "Bulletin de mouvement / changement de poste", name_en: "Movement / job change slip",
+          type: "DOCX", size: "57 KB", date: "دجنبر 2026", date_fr: "déc. 2026", date_en: "Dec 2026", file: "files/bulletin-mouvement-changement-poste.docx" }
       ]
     },
     {
